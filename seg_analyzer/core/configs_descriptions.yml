@@ -1,0 +1,397 @@
+binary_segmentation:
+
+    color:
+        description: 'Color for membrane pixels in binary segmentation layer.'
+        type: color
+    default_eraser_brush_size:
+        description: 'Eraser brush size for binary segmentation layer.'
+        type: int
+        min: 1
+    default_paint_brush_size:
+        description: 'Paint brush size for binary segmentation layer.'
+        type: int
+        min: 1
+    prediction_color:
+        description: 'Color for membrane pixels in binary segmentation prediction layer.'
+        type: color
+    segmentation_channel:
+        description: 'Channel in raw image to compute segmentation on (first channel is 1).'
+        type: int
+        min: 1
+
+
+cellpose:
+
+    cellprob_threshold: 
+        description: 'Pixels with values above threshold are assigned to cells, otherwise membrane/background. Decrease to find more and larger cells.'
+        type: float
+
+    diameter:
+        description: 'Approximate mean diameter (in pixels) of cells in image.'
+        type: default_float
+
+    flow_threshold: 
+        description: 'Flow error threshold. Cells with errors above threshold are discarded.'
+        type: float
+
+    interp:
+        description: 'Whether to interpolate during 2D dynamics.'
+        type: boolean
+
+    min_size: 
+        description: 'ROIs with size (in pixels) below threshold are discarded.'
+        type: int
+
+    normalize:
+        description: 'Whether to normalize data so 0.0=1st percentile and 1.0=99th percentile of image intensities.'
+        type: boolean
+
+    resample: 
+        description: 'Whether to run dynamics at original image size (slower but more accurate boundaries).'
+        type: boolean
+
+    rescale: 
+        description: 'Resize factor for image.'
+        type: default_float
+
+    tile_overlap: 
+        description: 'Fraction of overlap of tiles when computing flows.'
+        type: float
+
+
+
+cellsam:
+
+    bbox_threshold:
+        description: 'Threshold for bounding box confidence.'
+        type: float
+
+
+data_specs:
+    
+    dataset_name:
+        description: 'Name of dataset'
+        type: string
+    raw_dimensions_order:
+        description: 'Order of dimensions of the raw image (e.g., ctyx). Not modifiable'
+        type: string
+        not modifiable: True
+    t0:
+        description: 'The first timepoint used for analysis.'
+        type: int
+        min: 1
+    t_final:
+        description: 'The final timepoint used for analysis.'
+        type: int
+        min: 1
+    t_res:
+        description: 'Time resolution in seconds.'  
+        type: float
+        min: .001
+    working_directory:
+        description: 'Path to the dataset folder. Not modifiable.'
+        type: string
+        not modifiable: True
+    xy_res:
+        description: 'XY resolution of data in microns.'
+        type: float
+        min: .001
+
+
+instance_segmentation:
+
+    borders:
+        description: 'If true, displays only cell borders in instance segmentation layer.'
+        type: boolean
+
+    cell_id_type:
+        description: 'If global, then uses global cell colors or uses global cell ids as grayscale pixel intensities. If local then uses local cell colors or uses local cell ids as grayscale pixel intensities.'
+        type: enum_string
+        vals:
+            - local
+            - global
+
+    centroids:
+        description: 'If true, displays centroids in instance segmentation layer.'
+        type: boolean
+
+    centroids_radius:
+        description: 'Radius of centroids displayed in instance segmentation layer.'
+        type: int
+        min: 1
+
+    colorize:
+        description: 'If true, displays instance segmentation layer in color. Otherwise displays the instance segmentation in grayscale using cell ids as the intensity.'
+        type: boolean
+
+    long_short_axes:
+        description: 'If true, displays the long and short axes of cells in the instance segmentation layer.'
+        type: boolean
+
+    long_short_axes_segmentation_type:
+        description: 'Segmentation type used to compute long and short axes in instance segmentation layer.'
+        type: enum_string
+        vals:
+            - instance
+            - node-edge
+
+    min_cell_size:
+        description: 'The minimum number of pixels required for a cell to be included when computing the instance segmentation. Connected components with a number of pixels less than this parameter will be converted to border pixels and assigned to adjacent cells.'
+        type: int
+        min: 1
+
+    neighbors:
+        description: 'If true, displays neighbors of selected cells in instance segmentation layer.'
+        type: boolean
+
+    neighbors_min_adjacent_pixels:
+        description: 'Minimum number of adjacent pixels a cell must share with another cell to be considered neighbors. Used only when computing neighbors on the instance segmentation.'  
+        type: int
+        min: 1
+
+    neighbors_segmentation_type:
+        description: 'Segmentation type used to compute cell neighbors.'
+        type: enum_string
+        vals:
+            - instance
+            - node-edge
+
+    opacity:
+        description: 'Opacity for instance segmentation layer.'
+        type: float
+        min: 0
+        max: 1
+
+
+node_edge_segmentation:
+
+    edge_color:
+        description: 'Color of edges displayed in node-edge segmentation layer.'
+        type: color
+    edge_width:
+        description: 'Width of edges displayed in node-edge segmentation layer.'
+        type: float
+        min: .001
+    minimum_edge_length:
+        description: 'Minimum edge length in microns allowed when computing node-edge segmentation.'
+        type: float
+        min: 0
+    node_color:
+        description: 'Color of nodes displayed in node-edge segmentation layer.'
+        type: color
+    node_radius:
+        description: 'Radius of nodes displayed in node-edge segmentation layer.'
+        type: float
+        min: .001
+
+tracking:
+
+    iou_threshold:
+        description: 'Intersection over Union (IoU) threshold for tracking algorithm. Cells in adjacent timepoints with an IoU less than this threshold will not be considered for tracking. Updating this parameter will automatically re-track.'
+        type: float
+        min: 0
+        max: 1
+
+
+track_lifetimes_visualization:
+
+    cell_marker_size:
+        description: 'Marker size for cells.'
+        type: float
+        min: .001
+
+    edge_width:
+        description: 'Width of edges.'
+        type: float
+        min: .001
+
+    first_timepoint_cell_marker:
+        description: 'Marker for cells in first timepoint.'
+        type: enum_string
+        vals:
+            - arrow
+            - clobber
+            - cross
+            - diamond
+            - disc
+            - hbar
+            - ring
+            - square
+            - star
+            - tailed arrow
+            - triangle down
+            - triangle up
+            - vbar
+            - x
+
+    first_timepoint_color:
+        description: 'Color for structures in first timepoint.'
+        type: color
+
+
+    last_timepoint_cell_marker:
+        description: 'Marker for cells in last timepoint.'
+        type: enum_string
+        vals:
+            - arrow
+            - clobber
+            - cross
+            - diamond
+            - disc
+            - hbar
+            - ring
+            - square
+            - star
+            - tailed arrow
+            - triangle down
+            - triangle up
+            - vbar
+            - x
+
+    last_timepoint_color:
+        description: 'Color for structures in last timepoint.'
+        type: color
+
+    node_radius:
+        description: 'Radius of nodes.'
+        type: float
+        min: .001
+
+    single_timepoint_cell_marker:
+        description: 'Marker for cells that only exist in one timepoint.'
+        type: enum_string
+        vals:
+            - arrow
+            - clobber
+            - cross
+            - diamond
+            - disc
+            - hbar
+            - ring
+            - square
+            - star
+            - tailed arrow
+            - triangle down
+            - triangle up
+            - vbar
+            - x
+
+    single_timepoint_color:
+        description: 'Color for structures that only exist in one timepoint.'
+        type: color
+
+
+tracking_vector_visualization:
+
+    sampling:
+        description: 'Sampling frequency of vectors for grid vector position type.'
+        type: int
+        min: 1
+
+    vector_color:
+        description: 'Color of vectors.'
+        type: color
+
+    vector_length:
+        description: 'Length of vectors.'
+        type: float
+        min: .001
+
+    vector_position_type:
+        description: 'Position of tracking vectors. Vectors can be positioned at cell centroids or arranged in a uniform grid.'
+        type: enum_string
+        vals:
+            - cell centroids
+            - grid
+
+    vector_style:
+        description: 'Marker style of vectors.'
+        type: enum_string
+        vals:
+            - triangle
+            - line
+            - arrow
+
+    vector_width:
+        description: 'Width of vectors.'
+        type: float
+        min: .001
+
+
+trajectories:
+
+    min_radius:
+        description: 'Minimum radius for circle trajectories.'
+        type: float
+        min: 1e-100
+
+    max_radius:
+        description: 'Maximum radius for circle trajectories.'
+        type: float
+        min: 1e-100
+
+    min_opacity:
+        description: 'Minimum opacity for circle trajectories.'
+        type: float
+        min: 0
+        max: 1
+
+    max_opacity:
+        description: 'Maximum opacity for circle trajectories.'
+        type: float
+        min: 0
+        max: 1
+
+    tail_size:
+        description: 'Maximum number of timepoints to include in the trajectory tail.'
+        type: int
+        min: 1
+
+
+
+
+visualization:
+
+    display_collections_tooltip:
+        description: 'If true, displays info tooltip when hovering over a structure in a collection layer.'
+        type: boolean
+
+    display_structure_id_tooltip:
+        description: 'If true, displays the structure id tooltip when hovering the cursor over a structure in the instance segmentation layer.'
+        type: boolean
+
+    display_timepoint_overlay:
+        description: 'If true, displays the current timepoint in the bottom left hand corner of the viewer.'
+        type: boolean
+
+    raw_contrast_limits_max:
+        description: 'Maximum value of contrast limits for raw layer.'
+        type: float
+
+    raw_contrast_limits_min:
+        description: 'Minimum value of contrast limits for raw layer.'
+        type: float
+
+    raw_opacity:
+        description: 'Opacity of raw layer.'
+        type: float
+        min: 0
+        max: 1
+ 
+    structure_id_tooltip_structure_type:
+        description: 'ID type shown in tooltip.'
+        type: enum_string
+        vals:
+            - global
+            - local
+
+    timepoint_overlay_units:
+        description: 'Units for timepoint displayed in timepoint overlay.'
+        type: enum_string
+        vals:
+            - timepoints
+            - seconds
+            - minutes
+            - hours
+            - days
+

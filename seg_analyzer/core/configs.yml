@@ -1,0 +1,99 @@
+binary_segmentation:
+  color: yellow
+  default_eraser_brush_size: 5
+  default_paint_brush_size: 1
+  prediction_color: cyan
+  segmentation_channel: null
+
+cellpose:
+  cellprob_threshold: 0.0
+  diameter: null
+  flow_threshold: 0.4
+  interp: true
+  min_size: 15
+  normalize: true
+  resample: true
+  rescale: null
+  tile_overlap: 0.1
+
+cellsam:
+  bbox_threshold: 0.4
+
+data_specs:
+  dataset_name: null
+  raw_dimensions_order: null
+  t0: 1
+  t_final: null
+  t_res: null
+  working_directory: null
+  xy_res: null
+
+instance_segmentation:
+  borders: false
+  cell_id_type: global
+  centroids: false
+  centroids_radius: 1
+  colorize: true
+  long_short_axes: false
+  long_short_axes_segmentation_type: 'instance'
+  min_cell_size: 6
+  neighbors: false
+  neighbors_min_adjacent_pixels: 4
+  neighbors_segmentation_type: 'instance'
+  opacity: .3
+
+node_edge_segmentation:
+  edge_color: blue
+  edge_width: 1
+  minimum_edge_length: 0
+  node_color: red
+  node_radius: .8
+
+tracking:
+  iou_threshold: 0.1
+
+track_lifetimes_visualization:
+  cell_marker_size: 5
+  edge_width: 3
+  first_timepoint_cell_marker: 'star'
+  first_timepoint_color: lime
+  last_timepoint_cell_marker: 'x'
+  last_timepoint_color: deeppink
+  node_radius: 5
+  single_timepoint_cell_marker: 'square'
+  single_timepoint_color: white
+
+
+tracking_vector_visualization:
+  sampling: 5
+  vector_color: red
+  vector_length: 1
+  vector_position_type: cell centroids
+  vector_style: arrow
+  vector_width: 1
+
+trajectories:
+  min_radius: 1
+  max_radius: 5
+  min_opacity: .1
+  max_opacity: 1
+  tail_size: 10
+
+visualization:
+  display_collections_tooltip: true
+  display_structure_id_tooltip: true
+  display_timepoint_overlay: true
+  raw_contrast_limits_max: null
+  raw_contrast_limits_min: null
+  raw_opacity: 1
+  structure_id_tooltip_structure_type: 'global'
+  timepoint_overlay_units: timepoints
+
+
+
+
+
+
+
+ 
+

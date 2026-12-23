@@ -1,0 +1,12 @@
+name: seg-analyzer
+display_name: Seg Analyzer
+contributions:
+  commands:
+    - id: seg-analyzer.seg_widget
+      title: Segmentation Analyzer
+      python_name: seg_analyzer.widgets._widget:SegWidget
+  widgets:
+    - command: seg-analyzer.seg_widget
+      display_name: Segmentation Analyzer
+
+

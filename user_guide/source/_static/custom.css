@@ -1,0 +1,68 @@
+table.docutils td {
+    white-space: normal !important;
+    word-break: break-word;
+}
+
+
+table.docutils td:first-child {
+    text-align: center;
+}
+
+/* metric name column: keep words whole instead of breaking them mid-word */
+table.metric-table td:nth-child(2) {
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+table.docutils thead th {
+    text-align: center;
+}
+
+
+.wy-nav-content {
+    max-width: 1000px;  /* default is ~800px */
+}
+
+.rst-content {
+    max-width: 1000px;  /* content inside pages */
+}
+
+/* Center only the FIRST header cell in list-tables */
+table.docutils thead th:first-child {
+    text-align: center;
+}
+
+/* Center all Sphinx tables */
+table.docutils {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.wy-side-nav-search img.logo {
+    width: 150px !important;
+    max-width: 120px !important;
+    height: 150px !important;
+    max-height: 120px !important;
+}
+
+body {
+    background-color: #ffffff !important;
+}
+
+.wy-nav-content {
+    background: #ffffff !important;
+}
+
+/* _static/css/custom.css */
+div.centered-code {
+    display: flex;
+    justify-content: center;
+}
+
+div.centered-code pre {
+    text-align: left;
+}
+
+.centered-link {
+    text-align: center;
+}
