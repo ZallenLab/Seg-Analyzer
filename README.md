@@ -2,7 +2,7 @@
 
 Seg Analyzer is a [napari](https://napari.org) plugin designed for comprehensive processing and quantitative analysis of 2D+t membrane-labeled epithelial cell images. For more information, please see the [user guide](LINK_PLACEHOLDER).
 
-![Seg Analyzer GUI](user_guide/source/_static/gui/gui.png)
+![Seg Analyzer GUI](https://seg-analyzer.readthedocs.io/en/latest/)
 
 ## Custom deep learning models
 
