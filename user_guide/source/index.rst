@@ -13,11 +13,6 @@ Seg Analyzer
    Seg Analyzer is described in "**Seg Analyzer: An integrated software for cell segmentation and analysis of epithelial dynamics**," Corey L. Elowsky, Lila Neahring, Hannah K. Ulman, Claire A. Looney, Meriel J. McGovern, Cenk Akiz, Kazi R. Hossain, Michael F. Moubarak, and Jennifer A. Zallen, bioRxiv (2026).
 
 
-.. only:: html
-
-   **Table of Contents**
-   =====================
-
 .. toctree::
    :maxdepth: 2
 
